@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'ds/app_colors.dart';
+import 'ds/app_theme.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   runApp(const GameWordSearchTilesApp());
@@ -13,20 +14,9 @@ class GameWordSearchTilesApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Caca Palavras',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-        scaffoldBackgroundColor: AppColors.background,
-        useMaterial3: true,
-      ),
-      home: const Scaffold(
-        backgroundColor: AppColors.background,
-        body: Center(
-          child: Text(
-            'Caca Palavras — building...',
-            style: TextStyle(color: AppColors.text, fontSize: 22),
-          ),
-        ),
-      ),
+      theme: AppTheme.build(),
+      debugShowCheckedModeBanner: false,
+      home: const SplashScreen(),
     );
   }
 }
